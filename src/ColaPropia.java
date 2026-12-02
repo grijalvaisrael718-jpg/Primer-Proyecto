@@ -20,7 +20,7 @@ public class ColaPropia<T> {
             return frente == null;
         }
 
-        void encolar(T dato) {
+        void enqueue(T dato) {
             Nodo<T> nuevo = new Nodo<>(dato);
             if (estaVacia()) {
                 frente = fin = nuevo;
@@ -30,7 +30,7 @@ public class ColaPropia<T> {
             }
         }
 
-        T desencolar() {
+        T dequeue() {
             if (estaVacia()) return null;
             T dato = frente.dato;
             frente = frente.siguiente;
@@ -56,43 +56,44 @@ public class ColaPropia<T> {
         return colaOro.estaVacia() && colaPlata.estaVacia() && colaBronce.estaVacia();
     }
 
-    public void encolar(T dato, int prioridad) {
+    public void enqueue(T dato, int prioridad) {
         switch (prioridad) {
-            case 1 -> colaOro.encolar(dato);
-            case 2 -> colaPlata.encolar(dato);
-            default -> colaBronce.encolar(dato);
+            case 1 -> colaOro.enqueue(dato);
+            case 2 -> colaPlata.enqueue(dato);
+            default -> colaBronce.enqueue(dato);
         }
     }
 
-    public T desencolar() {
+    public T dequeue() {
         if (estaVacia()) return null;
 
         if (vecesReglaPlata >= 2 && !colaBronce.estaVacia()) {
             vecesReglaPlata = 0;
             oroConsecutivos = 0;
-            return colaBronce.desencolar();
+            return colaBronce.dequeue();
         }
-
 
         if (oroConsecutivos >= 5 && !colaOro.estaVacia() && !colaPlata.estaVacia()) {
             oroConsecutivos = 0;
             vecesReglaPlata++;
-            return colaPlata.desencolar();
+            return colaPlata.dequeue();
         }
 
         if (!colaOro.estaVacia()) {
             oroConsecutivos++;
-            return colaOro.desencolar();
+            return colaOro.dequeue();
         }
+
         if (!colaPlata.estaVacia()) {
             oroConsecutivos = 0;
-            return colaPlata.desencolar();
+            return colaPlata.dequeue();
         }
 
         oroConsecutivos = 0;
         vecesReglaPlata = 0;
-        return colaBronce.desencolar();
+        return colaBronce.dequeue();
     }
+
     public void recorrer(BiConsumer<T, Integer> accion) {
         colaOro.recorrer(dato -> accion.accept(dato, 1));
         colaPlata.recorrer(dato -> accion.accept(dato, 2));

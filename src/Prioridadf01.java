@@ -165,7 +165,7 @@ public class Prioridadf01 extends javax.swing.JFrame {
 
     private void AtenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AtenderActionPerformed
         if (!filaBancos.estaVacia()) {
-            String atendido = filaBancos.desencolar();
+            String atendido = filaBancos.dequeue();
             refrescarTabla();
             String msg = "Pasa a ventanilla : " + atendido + "!";
             if (filaBancos.estaVacia()) {
@@ -195,10 +195,10 @@ public class Prioridadf01 extends javax.swing.JFrame {
                 3;
         };
 
-        filaBancos.encolar(nombre, prioridad);
+        filaBancos.enqueue(nombre, prioridad);
         refrescarTabla();
         txtNombre.setText("");
-        cmbPrioridad.setSelectedIndex(0); 
+        cmbPrioridad.setSelectedIndex(0);
 
         lblMensaje.setText("Fila actual: " + filaBancos.toString());
 
